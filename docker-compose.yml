@@ -1,0 +1,41 @@
+# Environnement Docker de SelecTri : 3 conteneurs
+# Lancement : docker compose up -d --build
+services:
+
+  # Conteneur 1 : le site (Apache + PHP)
+  web:
+    build: .
+    container_name: selectri-web
+    ports:
+      - "8080:80"            # site accessible sur http://localhost:8080
+    volumes:
+      - ./:/var/www/html                                  # le code du projet
+      - ./docker/env.docker.php:/var/www/html/env.php     # la configuration de la BDD pour Docker
+    depends_on:
+      - db
+
+  # Conteneur 2 : la base de données MySQL
+  db:
+    image: mysql:8.0
+    container_name: selectri-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_docker
+      MYSQL_DATABASE: selectri
+      MYSQL_USER: selectri_user
+      MYSQL_PASSWORD: selectri_docker
+    volumes:
+      - selectri-data:/var/lib/mysql                                              # les données sont gardées entre deux lancements
+      - ./App/selectri.sql:/docker-entrypoint-initdb.d/01-selectri.sql            # création des tables (1er lancement)
+      - ./docker/02-donnees-demo.sql:/docker-entrypoint-initdb.d/02-donnees-demo.sql  # données de démonstration (1er lancement)
+
+  # Conteneur 3 : Adminer, une interface web pour consulter la base
+  adminer:
+    image: adminer
+    container_name: selectri-adminer
+    ports:
+      - "8081:8080"          # Adminer accessible sur http://localhost:8081
+    depends_on:
+      - db
+
+volumes:
+  selectri-data:

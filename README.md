@@ -1,5 +1,3 @@
-PROJET EN COURS DE DEVELOPPEMENT - NON TERMINE
-
 # 🍃 SelecTri
 
 **SelecTri** est une application web pédagogique de tri sélectif et de sensibilisation au recyclage, centrée sur la métropole de **Toulouse**. Le projet est développé dans le cadre du **Titre Professionnel Développeur Web et Web Mobile (Bac+2)**, en tant que projet fil rouge évalué lors d'une série d'oraux.
@@ -12,9 +10,11 @@ Contrairement aux portails institutionnels souvent froids et peu engageants, Sel
 
 | Phase | Contenu | Statut |
 |---|---|---|
-| Cadrage & conception | Cahier des charges (analyse du besoin, personas, SWOT, matrice des risques), diagramme UML *Use Case*, wireframes & mockups | ✅ Fait |
-| Développement front | Charte graphique, page d'accueil, moteur de recherche, ajout des pages Consignes/Catégorie/Fiches produit | 🔄 En cours |
-| Développement back | Comptes utilisateurs, back-office admin, PHP/POO, Docker | 🔜 À venir |
+| Cadrage & conception | Cahier des charges, diagramme UML *Use Case*, MCD/MLD, wireframes & maquettes | ✅ Fait |
+| Développement front | Charte graphique, page d'accueil, recherche, fiche produit, responsive mobile first | ✅ Fait |
+| Développement back | PHP POO (MVC), recherche des déchets, connexion admin, CRUD des consignes de tri | ✅ Fait |
+| Environnement | Docker (Apache/PHP, MySQL, Adminer) | ✅ Fait |
+| Évolutions | Comptes utilisateurs, carte des points de dépôt, défis et badges | 🔜 À venir |
 
 ---
 
@@ -53,61 +53,87 @@ Charte graphique **« Lime & Miel »** : palette chaude de 9 couleurs, avec un s
 
 ## 🛠️ Stack technique
 
-| Domaine | Technologies | Statut |
-|---|---|---|
-| Structure | HTML5 sémantique | ✅ En place |
-| Style | CSS3 (custom properties, responsive / media queries) | ✅ En place |
-| Comportement front | JavaScript (vanilla, sans framework) | ✅ En place |
-| Back-end | PHP (POO) | 🔜 À venir |
-| Conteneurisation | Docker | 🔜 À venir |
-| Base de données | Comptes utilisateurs, consignes, défis, badges | 🔜 À venir |
-| Cartographie | API carto (points de dépôt ADEME / Toulouse Métropole, réparateurs Bonus Réparation) | 🔜 À venir |
-| Données ouvertes | Open data ADEME, Toulouse Métropole | 🔜 À venir |
-| Versioning | Git / GitHub — méthodologie **GitFlow** | ✅ En place |
+| Domaine | Technologies |
+|---|---|
+| Front-end | HTML5 sémantique, CSS3 (mobile first), JavaScript vanilla |
+| Back-end | PHP 8 orienté objet, architecture MVC, PDO |
+| Base de données | MySQL 8 |
+| Dépendances | Composer (autoload PSR-4) |
+| Environnement | Docker, Docker Compose |
+| Versioning | Git / GitHub |
 
 ---
 
-## 🌳 Organisation Git (GitFlow)
+## 🚀 Lancer le projet en local
 
-main                      → version stable / production
-develop                   → intégration des fonctionnalités
-feature/auth              → connexion / inscription (à venir)
+### Option 1 : avec Docker (recommandé)
+
+Prérequis : Docker Desktop.
+
+```bash
+git clone https://github.com/francheska-cmyk/SelecTri-site.git
+cd SelecTri-site
+composer install
+docker compose up -d --build
 ```
-Les fichiers/assets partagés (charte graphique, styles communs) sont versionnés sur `develop` ; le développement spécifique à chaque fonctionnalité reste isolé sur sa branche dédiée jusqu'à validation puis fusion.
+
+| Service | Conteneur | Adresse |
+|---|---|---|
+| Site (Apache + PHP 8.2) | `selectri-web` | http://localhost:8080 |
+| Base MySQL 8 | `selectri-db` | port interne 3306 |
+| Adminer (interface de la base) | `selectri-adminer` | http://localhost:8081 |
+
+Au premier lancement, MySQL crée les tables (`App/selectri.sql`) et charge des données de démonstration (`docker/02-donnees-demo.sql`).
+Vérifier que les conteneurs tournent : `docker ps`. Arrêter : `docker compose down`.
+
+### Option 2 : sans Docker
+
+Prérequis : PHP 8, MySQL, Composer.
+
+1. `composer install`
+2. Importer `App/selectri.sql` dans MySQL, puis créer le compte admin avec `App/admin.sql`.
+3. Copier `env.example.php` en `env.php` et y mettre les identifiants de la base.
+4. `php -S localhost:8000 -t public public/index.php` puis ouvrir http://localhost:8000
+
 ---
 
-## 📸 Aperçu
+## 🌐 Déploiement (hébergement mutualisé Linux)
 
-<!-- Ajouter les captures d'écran une fois disponibles, ex. : -->
-<!-- ![Page d'accueil](assets/screenshots/accueil.png) -->
-<!-- ![Moteur de recherche](assets/screenshots/recherche.png) -->
+Stack nécessaire sur le serveur : Apache avec `mod_rewrite`, PHP 8, MySQL, Composer (accès SSH) et un certificat SSL.
+
+1. Récupérer le code depuis GitHub sur le serveur (ou l'envoyer en SFTP).
+2. Lancer `composer install --no-dev` pour créer le dossier `vendor`.
+3. Faire pointer la racine du site sur le dossier `public/`.
+4. Créer la base et un utilisateur MySQL avec seulement les droits `SELECT`, `INSERT`, `UPDATE`, `DELETE`, puis importer `App/selectri.sql`.
+5. Créer `env.php` avec les identifiants de production (ce fichier n'est jamais versionné).
+6. Créer le compte administrateur avec un mot de passe haché (`App/admin.sql`).
+7. Activer le certificat SSL et rediriger le HTTP vers le HTTPS dans `public/.htaccess`.
+8. Désactiver l'affichage des erreurs PHP (`display_errors = Off`, `log_errors = On`).
+
+**Vérifications après mise en ligne** : accueil, recherche et fiche s'affichent ; une adresse inconnue renvoie la page 404 ; `http://` redirige vers `https://` ; `/admin/consignes` sans connexion renvoie vers `/connexion` ; ajout, modification et suppression d'une consigne fonctionnent.
 
 ---
 
 ## 📁 Structure du projet
 
 ```
-SelecTri-site/
-├── index.html
-├── pages/
-│   ├── consignes.html
-│   ├── categorie.html
-│   └── ficheProduit.html
-├── css/
-│   ├── mainStyle.css       (commun à toutes les pages)
-│   ├── indexStyle.css      (spécifique à l'accueil)
-│   └── consignes.css       (spécifique aux pages consignes/catégorie/fiche produit)
-├── js/
-│   ├── main.js
-│   ├── consignes.js
-│   ├── categorie.js
-│   └── ficheProduit.js
-├── data/
-│   └── dataSimulation.js   (données simulées, en attendant le back-end PHP/MySQL)
-├── images/
-│   ├── identite_site/      (logo, favicon, mascotte Leafi)
-│   ├── illustrations/      (icônes des catégories de déchets)
-│   └── UI_icone/ 
+selectri_code/
+├── App/
+│   ├── Controllers/   (Controller, ControllerWaste, ControllerLogin, ControllerAdmin)
+│   ├── Models/        (Model, ModelWasteType, ModelWasteCategory, ModelInstruction, ModelAccount)
+│   ├── Views/         (View, ViewHeader, ViewFooter, ViewHome, ViewSearch, ViewFiche, ViewLogin, ViewAdmin, ViewInstructionForm, ViewError404)
+│   ├── selectri.sql   (création de la base)
+│   └── admin.sql      (création du compte administrateur)
+├── Utils/Utils.php    (connexion PDO, nettoyage des saisies)
+├── public/
+│   ├── index.php      (routeur, point d'entrée unique)
+│   ├── .htaccess      (réécriture d'URL)
+│   └── assets/        (css, js, images)
+├── docker/            (configuration et données de démonstration Docker)
+├── Dockerfile
+├── docker-compose.yml
+├── composer.json
+└── env.example.php    (modèle de configuration de la base)
 ```
 
 ---

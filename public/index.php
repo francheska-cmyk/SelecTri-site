@@ -28,6 +28,7 @@ use App\Views\ViewFiche;
 use App\Views\ViewLogin;
 use App\Views\ViewAdmin;
 use App\Views\ViewInstructionForm;
+use App\Views\ViewError404;
 
 //1. Récupérer l'url demandée par l'utilisateur
 $url = parse_url($_SERVER['REQUEST_URI']);
@@ -100,7 +101,9 @@ switch($path){
         break;
 
     default:
+        //Page introuvable : code HTTP 404 puis affichage de la page d'erreur
         http_response_code(404);
-        echo "Erreur 404 : page non trouvée.";
+        $view = new ViewError404("SelecTri - Page introuvable", "Cette page n'existe pas sur SelecTri.");
+        $view->displayAll();
         break;
 }

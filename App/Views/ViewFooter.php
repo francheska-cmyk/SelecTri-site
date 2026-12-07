@@ -1,13 +1,14 @@
 <?php
-
 namespace App\Views;
 
-class ViewFooter
-{
-    private string $buffer = '';
+//Class ViewFooter
+class ViewFooter{
+    //ATTRIBUT
+    private ?string $buffer;
 
-    public function launchBuffer(): self
-    {
+    //METHOD
+    //Méthode pour mettre en mémoire tampon un template HTML
+    public function launchBuffer():self{
         ob_start();
 ?>
     <footer>
@@ -38,12 +39,11 @@ class ViewFooter
 </html>
 <?php
         $this->buffer = ob_get_clean();
-
         return $this;
     }
 
-    public function display(): void
-    {
+    //Method pour afficher le contenu de la mémoire tampon
+    public function display():void{
         echo $this->buffer;
     }
 }

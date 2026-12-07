@@ -1,50 +1,49 @@
 <?php
-
 namespace App\Views;
 
-//Classe mère View avec les héritages.
-//launchBuffer() doit être écrit parchaque View fille (ex. ViewWaste), en fonction de ce qu'elle affiche.
-
-
-class View
-{
-    private ?array $data = null;
-    private ViewHeader $header;
-    private ViewFooter $footer;
+//Class View : regroupe le code commun à toutes les Views
+class View{
+    //ATTRIBUTS
+    private ?array $data;
+    private ViewFooter $viewFooter;
+    private ViewHeader $viewHeader;
     private string $buffer = '';
 
-    public function __construct(string $title = 'SelecTri')
-    {
-        $this->header = new ViewHeader($title);
-        $this->footer = new ViewFooter();
+    //CONSTRUCTOR
+    public function __construct(string $title, string $description){
+        $this->viewFooter = new ViewFooter();
+        $this->viewHeader = new ViewHeader($title, $description);
     }
 
-    public function getData(): ?array{
+    //GETTER et SETTER
+    public function getData():?array{
         return $this->data;
     }
 
-    public function setData(array $data): self{
-        $this->data = $data;
+    public function setData(array $newData):self{
+        $this->data = $newData;
         return $this;
     }
-    
 
-    public function getBuffer(): string{
+    public function getBuffer():?string{
         return $this->buffer;
     }
 
-    public function setBuffer(string $buffer): self{
-        $this->buffer = $buffer;
+    public function setBuffer(string $newBuffer):self{
+        $this->buffer = $newBuffer;
         return $this;
     }
 
-    public function display(): void{
+    //METHODS
+    //Affichage du contenu de la mémoire tampon
+    public function display():void{
         echo $this->buffer;
     }
 
-    public function displayAll(): void{
-        $this->header->launchBuffer()->display();
+    //Affichage de l'entièreté de la page
+    public function displayAll():void{
+        $this->viewHeader->launchBuffer()->display();
         $this->launchBuffer()->display();
-        $this->footer->launchBuffer()->display();
+        $this->viewFooter->launchBuffer()->display();
     }
 }

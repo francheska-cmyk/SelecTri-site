@@ -1,60 +1,54 @@
 <?php
-
+//Controller de la recherche et de la fiche d'un déchet (Model : ModelWasteType)
 namespace App\Controllers;
 
-use App\Models\ModelWasteType;
-use App\Models\ModelWasteCategory;
-use App\Models\ModelInstruction;
+use App\Controllers\Controller;
 
-class ControllerWaste extends Controller
-{
-    public function searchWaste(): void{
-        $term = trim($_GET['q'] ?? '');
-        $model = $this->getModel();
-        $resultats = $term !== '' ? $model->search($term) : [];
+class ControllerWaste extends Controller{
+    //ATTRIBUTS
 
-        $this->getView()->displaySearchResults($resultats, $term);
-    }
+    //CONSTRUCTEUR
 
-            /** @var ModelWasteType $model */
+    //GETTER ET SETTER
 
-    public function displayInstruction(int $idWasteType): void{
-        /** @var ModelWasteType $wasteTypeModel */
-        $wasteTypeModel = $this->getModel();
-        $wasteType = $wasteTypeModel->findById($idWasteType);
-
-        if (empty($wasteType)) {
-            $this->getView()->displayInstruction([]);
+    //METHODS
+    //Barre de recherche (View : ViewSearch)
+    public function searchWaste():void{
+        //1. Vérifier que l'on reçoit une recherche
+        if(!isset($_GET['q']) || empty(trim($_GET['q']))){
+            //Pas de recherche : la page s'affiche sans résultat
+            $this->getView()->setData([]);
             return;
         }
 
-        $categoryModel = new ModelWasteCategory($wasteTypeModel->getDb());
-        $category = $categoryModel->findById((int) $wasteType['id_waste_category']);
+        //2. Récupérer le mot cherché (trim retire les espaces au début et à la fin)
+        $motCle = trim($_GET['q']);
 
-        $instructionModel = new ModelInstruction($wasteTypeModel->getDb());
-        $instruction = $instructionModel->findByCategory((int) $wasteType['id_waste_category']);
+        //3. Donner le mot au Model, puis lancer la recherche
+        $data = $this->getModel()->setName($motCle)->search();
 
-        $donnees = [
-            'name'         => $wasteType['name'],
-            'categorie'    => $category['name'] ?? '',
-            'co2_value_kg' => $category['co2_value_kg'] ?? null,
-            'consigne'     => $instruction['content'] ?? null,
-        ];
-
-        $this->getView()->displayInstruction($donnees);
+        //4. Passer le mot cherché et les résultats à la View
+        $this->getView()->setSearchTerm($motCle)->setData($data);
     }
 
-    public function displayCategories(): void{
-        /** @var ModelWasteType $wasteTypeModel */
-        $wasteTypeModel = $this->getModel();
+    //Fiche d'un déchet (View : ViewFiche)
+    public function displayInstruction():void{
+        //1. Récupérer l'id du déchet dans l'URL. (int) le transforme en nombre entier
+        $id = 0;
+        if(isset($_GET['id'])){
+            $id = (int) $_GET['id'];
+        }
 
-        $categoryModel = new ModelWasteCategory($wasteTypeModel->getDb());
-        $categories = $categoryModel->findAll();
+        //2. Donner l'id au Model, puis lancer findById()
+        $data = $this->getModel()->setId($id)->findById();
 
-        $this->getView()->displayCategories($categories);
-    }
+        //3. Si le déchet n'existe pas, la View reçoit un tableau vide
+        if(!$data){
+            $this->getView()->setData([]);
+            return;
+        }
 
-    public function render(): void{
-        $this->getView()->displayAll();
+        //4. Passer le déchet à la View
+        $this->getView()->setData($data);
     }
 }

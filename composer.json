@@ -1,16 +1,14 @@
 {
     "require": {
         "symfony/var-dumper": "*"
-    }, 
+    },
     "autoload": {
         "psr-4": {
-            "App\\": "App",
-            "Controller\\": "Controller/", 
-            "Model\\": "Model/",
-            "View\\": "View/",
-            "Utils\\":"utils/"
+            "App\\": "App/",
+            "Utils\\": "Utils/"
         },
-        "files":[
-            "env.php"]
+        "files": [
+            "env.php"
+        ]
     }
 }

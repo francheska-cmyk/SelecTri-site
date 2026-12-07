@@ -1,11 +1,19 @@
 <?php
-
+//La View de la page d'accueil
 namespace App\Views;
 
-class ViewHome extends View
-{
-    public function launchBuffer(): self
-    {
+use App\Views\View;
+
+class ViewHome extends View{
+    //ATTRIBUT
+
+    //CONSTRUCTOR
+
+    //GETTER ET SETTER
+
+    //METHODS
+    //la méthode qui stocke en mémoire tampon le HTML à afficher
+    public function launchBuffer():self{
         ob_start();
 ?>
     <section class="hero">
@@ -127,7 +135,9 @@ class ViewHome extends View
         </div>
     </section>
 <?php
+        //Récupération du HTML à afficher dans l'attribut buffer commun à toutes les Views
         $this->setBuffer(ob_get_clean());
+        //Retour de l'objet entier pour permettre le chaînage de méthode
         return $this;
     }
 }

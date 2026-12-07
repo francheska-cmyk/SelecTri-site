@@ -1,0 +1,278 @@
+/*=========================================== PAGES CONNEXION ET ADMIN (mobile first) ===========================================*/
+/*Les styles de base sont pour le mobile. Les @media plus bas adaptent l'affichage aux écrans plus larges.*/
+
+.page-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    margin: 2.4rem 1.6rem;
+}
+
+/*============================ Message (erreur ou confirmation) ============================*/
+.message-admin {
+    padding: 1.2rem 1.6rem;
+    border: 1px solid var(--selc-brd-card);
+    border-left: 6px solid var(--selc-brd-card);
+    border-radius: 12px;
+    background-color: var(--selc-tri-color);
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+/*pas de message : le bloc est caché*/
+.message-admin:empty {
+    display: none;
+}
+
+/*============================ Formulaires (connexion, consigne) ============================*/
+.form-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    padding: 1.6rem;
+    background-color: var(--selc-bg-card);
+    border: 1px solid var(--selc-brd-card);
+    border-radius: 20px;
+}
+
+.form-admin label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-weight: 500;
+}
+
+.form-admin input[type="email"],
+.form-admin input[type="password"],
+.form-admin select,
+.form-admin textarea {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--selc-bg-btnTER);
+    border-radius: 10px;
+    background-color: var(--selc-bg-card);
+    font-family: "Inter", sans-serif;
+    font-size: 1.5rem;
+}
+
+.form-admin textarea {
+    min-height: 14rem;
+    resize: vertical;
+}
+
+.form-admin input:focus,
+.form-admin select:focus,
+.form-admin textarea:focus {
+    outline: 2px solid var(--selc-brd-card);
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+/*sur mobile, le bouton prend toute la largeur pour être facile à toucher*/
+.form-actions .btn-principal {
+    width: 100%;
+}
+
+.lien-annuler {
+    color: var(--selc-link-color);
+}
+
+/*============================ Liste des consignes ============================*/
+.btn-ajouter {
+    align-self: stretch;
+    text-align: center;
+    text-decoration: none;
+}
+
+.table-admin {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/*sur mobile : pas d'en-tête de tableau, chaque consigne devient une carte*/
+.table-admin thead {
+    display: none;
+}
+
+.table-admin tr {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+    padding: 1.4rem;
+    background-color: var(--selc-bg-card);
+    border: 1px solid var(--selc-brd-card);
+    border-radius: 16px;
+}
+
+.table-admin td {
+    display: block;
+}
+
+.table-admin .td-categorie {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.table-admin .actions-admin {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+/*le formulaire de suppression reste sur la même ligne que le lien Modifier*/
+.actions-admin form {
+    display: inline-block;
+}
+
+.btn-modifier,
+.btn-supprimer {
+    padding: 0.6rem 1.4rem;
+    border-radius: 40px;
+    font-family: "Inter", sans-serif;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.btn-modifier {
+    border: 1.5px solid var(--selc-brd-card);
+    color: var(--selc-text-color);
+    text-decoration: none;
+}
+
+.btn-supprimer {
+    border: 1.5px solid var(--selc-brd-btnSEC);
+    background-color: var(--selc-bg-btnSEC);
+    color: #FFFFFF;
+}
+
+.btn-modifier:hover,
+.btn-supprimer:hover {
+    box-shadow: 0 4px 12px rgba(9, 99, 42, 0.3);
+}
+
+/*le lien Modifier et le bouton Supprimer ont la même taille*/
+button.btn-modifier {
+    background-color: var(--selc-bg-card);
+}
+
+/*============================ Fenêtre de confirmation (modal) ============================*/
+/*dialog : balise HTML faite pour les fenêtres modales (le reste de la page n'est plus cliquable)*/
+.modal-admin {
+    width: 90%;
+    margin: auto;
+    padding: 2rem;
+    border: 1px solid var(--selc-brd-card);
+    border-radius: 20px;
+    background-color: var(--selc-bg-card);
+    color: var(--selc-text-color);
+}
+
+/*le fond derrière la fenêtre*/
+.modal-admin::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-admin h2 {
+    margin-bottom: 1rem;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.2rem;
+    margin-top: 2rem;
+}
+
+/*============================ Lien admin dans le menu ============================*/
+.nav-menu.open .nav-admin:hover {
+    background-color: var(--selc-tri-color);
+    border-radius: 8px;
+}
+
+/*================================================ RESPONSIVE >= 768px ================================================*/
+@media only screen and (min-width: 768px) {
+
+    .page-admin {
+        max-width: 110rem;
+        margin: 3.2rem auto;
+        padding: 0 3.2rem;
+        width: 100%;
+    }
+
+    .btn-ajouter {
+        align-self: flex-start;
+    }
+
+    .modal-admin {
+        max-width: 45rem;
+    }
+
+    .form-admin {
+        max-width: 60rem;
+        padding: 2.4rem;
+    }
+
+    .form-actions {
+        flex-direction: row;
+    }
+
+    .form-actions .btn-principal {
+        width: auto;
+    }
+
+    /*retour au vrai tableau*/
+    .table-admin thead {
+        display: table-header-group;
+    }
+
+    .table-admin tr {
+        display: table-row;
+        margin: 0;
+        padding: 0;
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+    }
+
+    .table-admin th,
+    .table-admin td {
+        display: table-cell;
+        padding: 1.2rem;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .table-admin th {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.5rem;
+    }
+
+    .table-admin .actions-admin {
+        display: table-cell;
+        white-space: nowrap;
+    }
+
+    .actions-admin form {
+        margin-left: 0.8rem;
+    }
+
+    .table-admin tbody tr:hover {
+        background-color: var(--selc-tri-color);
+    }
+}
+
+/*================================================ RESPONSIVE >= 992px ================================================*/
+@media only screen and (min-width: 992px) {
+    .nav-admin:hover {
+        background-color: var(--selc-tri-color);
+        border-radius: 8px;
+    }
+}

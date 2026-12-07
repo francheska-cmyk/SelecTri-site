@@ -1,26 +1,34 @@
 <?php
-
 namespace App\Models;
 
 use PDO;
 
-class Model
-{
-    private PDO $db;
-    
-    public function __construct(PDO $db)
-    {
-        $this->db = $db;
+//Class Model : regroupe le code commun à tous les Models
+class Model{
+    //ATTRIBUT
+    private PDO $bdd;
+
+    //CONSTRUCTOR
+    public function __construct(PDO $bdd){
+        $this->bdd = $bdd;
     }
 
-    public function getDb(): PDO
-    {
-        return $this->db;
+    //GETTER ET SETTER
+    /** PHPDocs
+    * getBDD() : renvoie l'objet de connexion PDO
+    * @return PDO
+    */
+    public function getBDD():PDO{
+        return $this->bdd;
     }
 
-    public function setDb(PDO $db): self
-    {
-        $this->db = $db;
+    /**
+     * setBDD(): modifie l'attribut bdd de l'objet
+     * @param PDO $bdd
+     * @return self
+     */
+    public function setBDD(PDO $bdd):self{
+        $this->bdd = $bdd;
         return $this;
     }
 }

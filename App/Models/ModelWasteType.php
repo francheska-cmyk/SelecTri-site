@@ -1,73 +1,72 @@
 <?php
-
+//Class ModelWasteType : table waste_type (les déchets)
 namespace App\Models;
 
-use PDO;
+use PDO, EXCEPTION;
+use App\Models\Model;
 
-class ModelWasteType extends Model
-{
-    private ?int $idType = null;
-    private ?string $name = null;
-    private ?int $idCategory = null;
+class ModelWasteType extends Model{
+    //ATTRIBUTS
+    //les attributs correspondent aux champs de la table waste_type
+    private ?int $id;
+    private ?string $name;
+    private ?int $idCategory;
 
-    public function getIdType(): ?int{
-        return $this->idType;
-    }
+    //CONSTRUCTEUR
 
-    public function setIdType(int $idType): self{
-        $this->idType = $idType;
+    //GETTER ET SETTER
+    public function setId(int $newId):self{
+        $this->id = $newId;
         return $this;
     }
 
-    public function getName(): ?string{
-        return $this->name;
-    }
-
-    public function setName(string $name): self{
-        $this->name = $name;
+    public function setName(string $newName):self{
+        $this->name = $newName;
         return $this;
     }
 
-    public function getIdCategory(): ?int{
-        return $this->idCategory;
+    //METHODS
+    //Recherche des déchets dont le nom contient le mot saisi (barre de recherche)
+    public function search():?array{
+        try{
+            //1. Préparation de la requête
+            $req = $this->getBDD()->prepare('SELECT wt.id, wt.name, wc.name AS categorie FROM waste_type wt INNER JOIN waste_category wc ON wc.id = wt.id_waste_category WHERE wt.name LIKE ?');
+
+            //2. Ajouter les % autour du mot cherché : % veut dire "n'importe quels caractères"
+            $motCle = '%'.$this->name.'%';
+
+            //3. Binding Param
+            $req->bindParam(1,$motCle,PDO::PARAM_STR);
+
+            //4. Exécution de la requête
+            $req->execute();
+
+            //5. Retour des déchets trouvés
+            return $req->fetchAll(PDO::FETCH_ASSOC);
+
+        }catch(EXCEPTION $error){
+            die($error->getMessage());
+        }
     }
 
-    public function setIdCategory(int $idCategory): self{
-        $this->idCategory = $idCategory;
-        return $this;
-    }
+    //Un déchet précis avec sa catégorie, son CO2 et sa consigne (fiche produit)
+    public function findById():array | bool | null{
+        try{
+            //1. Préparation de la requête
+            //LEFT JOIN sur instruction : la fiche s'affiche même si la catégorie n'a pas encore de consigne
+            $req = $this->getBDD()->prepare('SELECT wt.id, wt.name, wc.name AS categorie, wc.co2_value_kg, i.content AS consigne FROM waste_type wt INNER JOIN waste_category wc ON wc.id = wt.id_waste_category LEFT JOIN instruction i ON i.id_waste_category = wc.id WHERE wt.id = ?');
 
-    public function findAll(): array{
-        $req = $this->getDb()->prepare('SELECT id, name, id_waste_category FROM waste_type');
-        $req->execute();
+            //2. Binding Param
+            $req->bindParam(1,$this->id,PDO::PARAM_INT);
 
-        return $req->fetchAll(PDO::FETCH_ASSOC);
-    }
+            //3. Exécution de la requête
+            $req->execute();
 
-    public function findByCategory(int $idCategory): array{
-        $req = $this->getDb()->prepare('SELECT id, name, id_waste_category FROM waste_type WHERE id_waste_category = :id');
-        $req->execute(['id' => $idCategory]);
+            //4. Retour du déchet, ou false s'il n'existe pas
+            return $req->fetch(PDO::FETCH_ASSOC);
 
-        return $req->fetchAll(PDO::FETCH_ASSOC);
-    }
-
-    // Methode pou retrouver UN déchet précis par son id (fiche produit)
-    public function findById(int $id): array{
-        $req = $this->getDb()->prepare('SELECT id, name, id_waste_category FROM waste_type WHERE id = :id');
-        $req->execute(['id' => $id]);
-
-        return $req->fetch(PDO::FETCH_ASSOC) ?: [];
-    }
-
-    // Methode pour recherche par nom (saisie : key) dans la barre de recherche
-    public function search(string $keyword): array{
-        $req = $this->getDb()->prepare(
-            'SELECT wt.id, wt.name, wc.name AS categorie, wc.co2_value_kg
-            FROM waste_type wt
-            JOIN waste_category wc ON wc.id = wt.id_waste_category
-            WHERE wt.name LIKE :kw');
-        $req->execute(['kw' => '%' . $keyword . '%']);
-
-        return $req->fetchAll(PDO::FETCH_ASSOC);
+        }catch(EXCEPTION $error){
+            die($error->getMessage());
+        }
     }
 }

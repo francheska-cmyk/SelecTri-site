@@ -26,7 +26,7 @@ class ModelWasteType extends Model{
     }
 
     //METHODS
-    //Recherche des déchets dont le nom OU la catégorie contient le mot saisi (barre de recherche)
+    //Recherche des déchets dont le nom ou la catégorie contient le mot saisi (barre de recherche)
     public function search():?array{
         try{
             //1. Préparation de la requête

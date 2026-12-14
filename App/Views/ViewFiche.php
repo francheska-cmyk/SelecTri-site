@@ -46,6 +46,7 @@ class ViewFiche extends View{
         </ol>
     </nav>
 
+    <main class="contenu-page">
     <section class="ficheProduit">
 <?php
         //Le déchet n'existe pas
@@ -98,6 +99,7 @@ class ViewFiche extends View{
         }
 ?>
     </section>
+    </main>
 <?php
         //Récupération du HTML à afficher dans l'attribut buffer commun à toutes les Views
         $this->setBuffer(ob_get_clean());

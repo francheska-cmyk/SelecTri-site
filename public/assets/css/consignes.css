@@ -170,6 +170,7 @@
 .card-dechet-resultat {
     flex-direction: row;
     align-items: center;
+    text-decoration: none;
 }
 
 .card-dechet-resultat:hover {
@@ -206,7 +207,10 @@
 }
 
 .card-dechet-resultat .btn-chevron {
-    text-decoration: none;
+    margin-left: auto;
+    padding-right: 1rem;
+    font-size: 3.6rem;
+    line-height: 1;
     color: #09632A;
     font-family: "Poppins", sans-serif;
     font-weight: 700;

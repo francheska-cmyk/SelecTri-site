@@ -180,12 +180,10 @@ INSERT INTO instruction (content, id_waste_category) VALUES
 ('Déposez-le dans le bac de tri jaune, sans sac.', (SELECT id FROM waste_category WHERE id = 5)),
 ('Déposez-les dans le bac à biodéchets ou compostez-les.', (SELECT id FROM waste_category WHERE id = 6));
 
--- 2 nouvelles catégories
 INSERT INTO waste_category (`name`, co2_value_kg) VALUES
 ('Textile', NULL),
 ('Piles', NULL);
 
--- 20 nouveaux déchets
 INSERT INTO waste_type (`name`, id_waste_category) VALUES
 ('Bocal de conserve', (SELECT id FROM waste_category WHERE name = 'Verre')),
 ('Pot de yaourt en verre', (SELECT id FROM waste_category WHERE name = 'Verre')),
@@ -208,7 +206,6 @@ INSERT INTO waste_type (`name`, id_waste_category) VALUES
 ('Pile bâton', (SELECT id FROM waste_category WHERE name = 'Piles')),
 ('Pile bouton', (SELECT id FROM waste_category WHERE name = 'Piles'));
 
--- Les consignes des 2 nouvelles catégories
 INSERT INTO instruction (content, id_waste_category) VALUES
 ('Ne pas mettre dans le bac de tri. Déposez les textiles propres et secs, dans un sac fermé, dans un point de collecte des textiles.', (SELECT id FROM waste_category WHERE name = 'Textile')),
 ('Ne pas mettre dans le bac de tri ni avec les ordures ménagères. Rapportez-les dans un magasin qui vend des piles ou en déchèterie.', (SELECT id FROM waste_category WHERE name = 'Piles'));

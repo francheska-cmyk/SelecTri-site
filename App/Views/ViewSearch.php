@@ -42,6 +42,7 @@ class ViewSearch extends View{
     public function launchBuffer():self{
         ob_start();
 ?>
+    <main class="contenu-page">
     <section class="hero">
         <div class="hero-card">
             <h1>Trier ses déchets, simplement</h1>
@@ -101,6 +102,7 @@ class ViewSearch extends View{
         }
 ?>
     </section>
+    </main>
 <?php
         //Récupération du HTML à afficher dans l'attribut buffer commun à toutes les Views
         $this->setBuffer(ob_get_clean());

@@ -47,6 +47,12 @@ main {
     margin: 2.4rem;
 }
 
+.contenu-page {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
 h1 {
     font-family: "poppins", sans-serif;
     font-size: 2rem;

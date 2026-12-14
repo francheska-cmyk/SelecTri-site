@@ -17,7 +17,7 @@ class ViewError404 extends View{
         ob_start();
 ?>
     <main class="page-404">
-        <img src="/assets/images/identite_site/leafi-logo.svg" alt="" class="page-404-leafi">
+        <img src="/assets/images/identite_site/leafi-recherche.svg" alt="" class="page-404-leafi">
         <p class="page-404-code">404</p>
         <h1>Oups ! Cette page n'existe pas.</h1>
         <p>Leafi a cherché partout, mais la page demandée est introuvable.</p>

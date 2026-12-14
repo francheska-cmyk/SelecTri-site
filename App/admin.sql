@@ -9,3 +9,5 @@ INSERT IGNORE INTO `role` (`name`) VALUES ('admin'), ('user');
 --    php -r "echo password_hash('VotreMotDePasse', PASSWORD_DEFAULT);"
 INSERT INTO `account` (email, `password`, firstname, lastname, id_role)
 VALUES ('admin@selectri.fr', 'COLLER_LE_HASH_ICI', 'Admin', 'SelecTri', (SELECT id FROM `role` WHERE `name` = 'admin'));
+
+UPDATE selectri.account SET password = '$2y$10$c9deoNxZQJohT4BnRIfgleXn3ULBm7TAUrcDpvsed4R1uEMOFLnH6' WHERE email = 'admin@selectri.fr';

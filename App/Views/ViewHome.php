@@ -16,6 +16,7 @@ class ViewHome extends View{
     public function launchBuffer():self{
         ob_start();
 ?>
+    <main class="contenu-page">
     <section class="hero">
         <div class="hero-card">
             <h1>Trier ses déchets, simplement</h1>
@@ -104,12 +105,13 @@ class ViewHome extends View{
     <section class="cta-compte">
         <div class="cta-compte-texte">
             <h2>Suivez votre impact écologique et débloquez des badges !</h2>
-            <p>Créez un compte gratuit pour enregistrer vos défis accomplis, mesurer vos kg de CO2 évités et rejoindre le mouvement citoyen.</p>
+            <p>Créez un compte gratuit pour enregistrer vos défis accomplis et mesurer vos kg de CO2 évités.</p>
             <button class="btn-principal" type="button">Créer un compte
                 <img src="/assets/images/UI_icone/arrow-right.svg" alt="">
             </button>
         </div>
     </section>
+    </main>
 <?php
         //Récupération du HTML à afficher dans l'attribut buffer commun à toutes les Views
         $this->setBuffer(ob_get_clean());

@@ -16,7 +16,7 @@ const searchInput = document.getElementById('input-search');
 const btnClear = document.getElementById('btn-clear');
 
 if (searchInput && btnClear) {
-    //Après une recherche, le champ est déjà rempli : on affiche le X tout de suite
+    //Affiche le X si le champ est déjà rempli
     if (searchInput.value.trim() !== '') {
         btnClear.style.display = 'block';
     }

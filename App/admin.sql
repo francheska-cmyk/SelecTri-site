@@ -1,7 +1,7 @@
--- Création du compte administrateur de SelecTri (à lancer une seule fois)
+-- Création du compte administrateur de SelecTri 
 use selectri;
 
--- 1. Les rôles (IGNORE : pas d'erreur si le rôle existe déjà)
+-- (IGNORE : pas d'erreur si le rôle existe déjà)
 INSERT IGNORE INTO `role` (`name`) VALUES ('admin'), ('user');
 
 -- 2. Le compte admin

@@ -13,7 +13,6 @@ Contrairement aux portails institutionnels souvent froids et peu engageants, Sel
 | Cadrage & conception | Cahier des charges, diagramme UML *Use Case*, MCD/MLD, wireframes & maquettes | ✅ Fait |
 | Développement front | Charte graphique, page d'accueil, recherche, fiche produit, responsive mobile first | ✅ Fait |
 | Développement back | PHP POO (MVC), recherche des déchets, connexion admin, CRUD des consignes de tri | ✅ Fait |
-| Environnement | Docker (Apache/PHP, MySQL, Adminer) | ✅ Fait |
 | Évolutions | Comptes utilisateurs, carte des points de dépôt, défis et badges | 🔜 À venir |
 
 ---
@@ -29,17 +28,27 @@ Contrairement aux portails institutionnels souvent froids et peu engageants, Sel
 
 ---
 
-## ✨ Fonctionnalités clés
+## ✨ Fonctionnalités
 
-**🔍 Navigation et recherche** — Barre de recherche dynamique des consignes de tri (renvoi vers une fiche complète), carte interactive des points de dépôt (données ADEME / Toulouse Métropole, géolocalisation, filtres par type de déchet), et carte des réparateurs labellisés Bonus Réparation (loi AGEC).
+### ✅ Disponibles
 
-**🌱 Engagement éco-responsable** — Défis mensuels avec historique, badges attribués automatiquement selon les défis réalisés, et estimation indicative du CO₂ économisé.
+**🔍 Recherche des consignes de tri** — Recherche par nom de déchet ou par catégorie, puis fiche du déchet avec sa consigne de tri et, quand la donnée est renseignée, une estimation indicative du CO₂ évité.
 
-**👤 Compte utilisateur** — Inscription/connexion sécurisées (mots de passe hachés), récupération de mot de passe par e-mail, profil dynamique personnalisé, modification ou suppression du compte.
+**🛠️ Administration** — Connexion sécurisée de l'administrateur (mot de passe haché) et gestion des consignes de tri : ajout, modification, suppression.
 
-**🛠️ Administration** — Back-office dédié pour gérer les consignes de tri, les défis et les badges, ainsi que les comptes utilisateurs (consultation et suppression).
+**🎨 Expérience utilisateur** — Interface responsive et identité visuelle dédiée (charte graphique, mascotte Leafi).
 
-**🎨 Expérience utilisateur** — Interface responsive, identité visuelle dédiée (charte graphique, mascotte Leafi), formulaire de contact.
+### 🔜 À venir
+
+**🗺️ Cartes** — Carte interactive des points de dépôt (données ADEME / Toulouse Métropole, géolocalisation, filtres par type de déchet) et carte des réparateurs labellisés Bonus Réparation (loi AGEC).
+
+**🌱 Engagement éco-responsable** — Défis mensuels avec historique, badges attribués selon les défis réalisés et impact collectif.
+
+**👤 Compte utilisateur** — Inscription et connexion, récupération de mot de passe par e-mail, profil personnalisé, modification ou suppression du compte.
+
+**🛠️ Administration étendue** — Gestion des défis, des badges et des comptes utilisateurs.
+
+**✉️ Contact** — Formulaire de contact.
 
 ---
 
@@ -47,7 +56,7 @@ Contrairement aux portails institutionnels souvent froids et peu engageants, Sel
 
 Charte graphique **« Lime & Miel »** : palette chaude de 9 couleurs, avec un système sémantique par section de navigation. Audit d'accessibilité **RGAA** (contrastes WCAG) et **simulation de daltonisme** réalisés sur la palette.
 
-> Variables CSS centralisées dans `style.css`.
+> Variables CSS centralisées dans `mainStyle.css`.
 
 ---
 
@@ -59,41 +68,23 @@ Charte graphique **« Lime & Miel »** : palette chaude de 9 couleurs, avec un s
 | Back-end | PHP 8 orienté objet, architecture MVC, PDO |
 | Base de données | MySQL 8 |
 | Dépendances | Composer (autoload PSR-4) |
-| Environnement | Docker, Docker Compose |
 | Versioning | Git / GitHub |
 
 ---
 
 ## 🚀 Lancer le projet en local
 
-### Option 1 : avec Docker (recommandé)
-
-Prérequis : Docker Desktop.
+Prérequis : PHP 8, MySQL et Composer (par exemple avec Laragon).
 
 ```bash
 git clone https://github.com/francheska-cmyk/SelecTri-site.git
 cd SelecTri-site
-composer install
-docker compose up -d --build
 ```
 
-| Service | Conteneur | Adresse |
-|---|---|---|
-| Site (Apache + PHP 8.2) | `selectri-web` | http://localhost:8080 |
-| Base MySQL 8 | `selectri-db` | port interne 3306 |
-| Adminer (interface de la base) | `selectri-adminer` | http://localhost:8081 |
-
-Au premier lancement, MySQL crée les tables (`App/selectri.sql`) et charge des données de démonstration (`docker/02-donnees-demo.sql`).
-Vérifier que les conteneurs tournent : `docker ps`. Arrêter : `docker compose down`.
-
-### Option 2 : sans Docker
-
-Prérequis : PHP 8, MySQL, Composer.
-
-1. `composer install`
+1. Installer les dépendances : `composer install`
 2. Importer `App/selectri.sql` dans MySQL, puis créer le compte admin avec `App/admin.sql`.
 3. Copier `env.example.php` en `env.php` et y mettre les identifiants de la base.
-4. `php -S localhost:8000 -t public public/index.php` puis ouvrir http://localhost:8000
+4. Lancer `php -S localhost:8001 -t public public/index.php` puis ouvrir http://localhost:8001
 
 ---
 
@@ -129,9 +120,6 @@ selectri_code/
 │   ├── index.php      (routeur, point d'entrée unique)
 │   ├── .htaccess      (réécriture d'URL)
 │   └── assets/        (css, js, images)
-├── docker/            (configuration et données de démonstration Docker)
-├── Dockerfile
-├── docker-compose.yml
 ├── composer.json
 └── env.example.php    (modèle de configuration de la base)
 ```

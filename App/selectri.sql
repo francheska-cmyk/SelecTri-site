@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS waste_category (
 CREATE TABLE IF NOT EXISTS waste_type (
     id INT AUTO_INCREMENT PRIMARY KEY,
     `name` VARCHAR(150) NOT NULL UNIQUE,
-    id_waste_category INT,   -- 0,1 : certains dechets API n'ont pas de type precis
+    id_waste_category INT,  
     CONSTRAINT fk_waste_type_category FOREIGN KEY (id_waste_category) REFERENCES waste_category (id) ON DELETE CASCADE
 ) ENGINE = InnoDB;
 
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS instruction (
     content TEXT NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME, 
-    id_waste_category INT NOT NULL,   -- 1,1 : une consigne appartient a exactement une categorie
+    id_waste_category INT NOT NULL,  
     CONSTRAINT fk_instruction_category FOREIGN KEY (id_waste_category) REFERENCES waste_category (id) ON DELETE CASCADE
 ) ENGINE = InnoDB;
 
@@ -87,10 +87,8 @@ CREATE TABLE  IF NOT EXISTS challenge (
     `description` TEXT NOT NULL
 ) ENGINE = InnoDB;
 
--- ---------------------------------------------------------------------
 -- repairer (Navigation et recherche - carte des reparateurs labellises)
--- Table isolee dans MCD/MLD(pas encore de relation modelisee).
--- ---------------------------------------------------------------------
+-- Table isolee dans MCD/MLD(pas encore de relation modelisee)
 
 CREATE TABLE  IF NOT EXISTS repairer (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -101,11 +99,8 @@ CREATE TABLE  IF NOT EXISTS repairer (
     service VARCHAR(255) NOT NULL
 ) ENGINE = InnoDB;
 
--- ---------------------------------------------------------------------
 -- Tables de jonction 
--- ---------------------------------------------------------------------
 
--- accept : waste_site (0,n) <-> waste_category (0,n)
 CREATE TABLE IF NOT EXISTS waste_site_category (
     id_waste_category INT NOT NULL,
     id_waste_site INT NOT NULL,
@@ -114,7 +109,6 @@ CREATE TABLE IF NOT EXISTS waste_site_category (
     CONSTRAINT fk_accept_waste_site FOREIGN KEY (id_waste_site) REFERENCES waste_site (id) ON DELETE CASCADE
 ) ENGINE = InnoDB;
 
--- apply : waste_category (0,n) <-> tips (0,n)
 CREATE TABLE IF NOT EXISTS waste_category_tip (
     id_waste_category INT NOT NULL,
     id_tips INT NOT NULL,
@@ -123,7 +117,7 @@ CREATE TABLE IF NOT EXISTS waste_category_tip (
     CONSTRAINT fk_apply_tips FOREIGN KEY (id_tips) REFERENCES tips (id) ON DELETE CASCADE
 ) ENGINE = InnoDB;
 
--- earn : account (0,n) <-> badge (0,n)
+
 CREATE TABLE IF NOT EXISTS account_badge (
     id_account INT NOT NULL,
     id_badge INT NOT NULL,
@@ -133,7 +127,7 @@ CREATE TABLE IF NOT EXISTS account_badge (
     CONSTRAINT fk_earn_badge FOREIGN KEY (id_badge) REFERENCES badge (id)
 ) ENGINE = InnoDB;
 
--- participate : account (0,n) <-> challenge (0,n)
+
 CREATE TABLE  IF NOT EXISTS challenge_participation (
     id_account INT NOT NULL,
     id_challenge INT NOT NULL,
@@ -143,7 +137,7 @@ CREATE TABLE  IF NOT EXISTS challenge_participation (
     CONSTRAINT fk_participate_challenge FOREIGN KEY (id_challenge) REFERENCES challenge (id)
 ) ENGINE = InnoDB;
 
--- target : waste_category (0,n) <-> challenge (1,n)
+
 CREATE TABLE IF NOT EXISTS challenge_waste_category (
     id_waste_category INT NOT NULL,
     id_challenge INT NOT NULL,
@@ -152,6 +146,84 @@ CREATE TABLE IF NOT EXISTS challenge_waste_category (
     CONSTRAINT fk_target_challenge FOREIGN KEY (id_challenge) REFERENCES challenge (id) ON DELETE CASCADE
 ) ENGINE = InnoDB;
 
+
+-- LES INSERT
+USE selectri;
+INSERT INTO waste_category (`name`, co2_value_kg) VALUES
+('Verre', 0.52),
+('Métal', NULL),
+('Plastique', NULL),
+('Carton', NULL),
+('Papier', NULL),
+('Biodéchets', NULL);
+
+INSERT INTO waste_type (`name`, id_waste_category) VALUES 
+('Bouteille de bière', (SELECT id FROM waste_category WHERE name = 'Verre')),
+('Pot de confiture', (SELECT id FROM waste_category WHERE name = 'Verre')),
+('Bouteille de vin', (SELECT id FROM waste_category WHERE name = 'Verre')),
+('Canette de soda', (SELECT id FROM waste_category WHERE name = 'Métal')),
+('Boîte de conserve', (SELECT id FROM waste_category WHERE name = 'Métal')),
+('Bouteille d''eau en plastique', (SELECT id FROM waste_category WHERE name = 'Plastique')),
+('Flacon de shampoing', (SELECT id FROM waste_category WHERE name = 'Plastique')),
+('Boîte de céréales', (SELECT id FROM waste_category WHERE name = 'Carton')),
+('Carton d''emballage', (SELECT id FROM waste_category WHERE name = 'Carton')),
+('Journal', (SELECT id FROM waste_category WHERE name = 'Papier')),
+('Enveloppe', (SELECT id FROM waste_category WHERE name = 'Papier')),
+('Épluchures de légumes', (SELECT id FROM waste_category WHERE name = 'Biodéchets')),
+('Marc de café', (SELECT id FROM waste_category WHERE name = 'Biodéchets'));
+
+INSERT INTO instruction (content, id_waste_category) VALUES 
+('Déposez dans le conteneur à verre de votre quartier. Retirez le bouchon et la capsule métallique avant.', (SELECT id FROM waste_category WHERE id = 1)),
+('Mettez dans le bac de tri jaune. Écrasez-la pour gagner de la place.', (SELECT id FROM waste_category WHERE id = 2)),
+('Videz l''emballage et déposez-le dans le bac de tri jaune.', (SELECT id FROM waste_category WHERE id = 3)),
+('Aplatissez-le et déposez-le dans le bac de tri jaune, ou en déchèterie s''il est trop grand.', (SELECT id FROM waste_category WHERE id = 4)),
+('Déposez-le dans le bac de tri jaune, sans sac.', (SELECT id FROM waste_category WHERE id = 5)),
+('Déposez-les dans le bac à biodéchets ou compostez-les.', (SELECT id FROM waste_category WHERE id = 6));
+
+-- 2 nouvelles catégories
+INSERT INTO waste_category (`name`, co2_value_kg) VALUES
+('Textile', NULL),
+('Piles', NULL);
+
+-- 20 nouveaux déchets
+INSERT INTO waste_type (`name`, id_waste_category) VALUES
+('Bocal de conserve', (SELECT id FROM waste_category WHERE name = 'Verre')),
+('Pot de yaourt en verre', (SELECT id FROM waste_category WHERE name = 'Verre')),
+('Flacon de parfum', (SELECT id FROM waste_category WHERE name = 'Verre')),
+('Canette de bière', (SELECT id FROM waste_category WHERE name = 'Métal')),
+('Barquette en aluminium', (SELECT id FROM waste_category WHERE name = 'Métal')),
+('Pot de yaourt en plastique', (SELECT id FROM waste_category WHERE name = 'Plastique')),
+('Barquette en plastique', (SELECT id FROM waste_category WHERE name = 'Plastique')),
+('Film plastique d''emballage', (SELECT id FROM waste_category WHERE name = 'Plastique')),
+('Bidon de lessive', (SELECT id FROM waste_category WHERE name = 'Plastique')),
+('Brique de lait', (SELECT id FROM waste_category WHERE name = 'Carton')),
+('Rouleau de papier toilette', (SELECT id FROM waste_category WHERE name = 'Carton')),
+('Magazine', (SELECT id FROM waste_category WHERE name = 'Papier')),
+('Prospectus', (SELECT id FROM waste_category WHERE name = 'Papier')),
+('Cahier', (SELECT id FROM waste_category WHERE name = 'Papier')),
+('Restes de repas', (SELECT id FROM waste_category WHERE name = 'Biodéchets')),
+('Coquilles d''œufs', (SELECT id FROM waste_category WHERE name = 'Biodéchets')),
+('T-shirt', (SELECT id FROM waste_category WHERE name = 'Textile')),
+('Chaussures', (SELECT id FROM waste_category WHERE name = 'Textile')),
+('Pile bâton', (SELECT id FROM waste_category WHERE name = 'Piles')),
+('Pile bouton', (SELECT id FROM waste_category WHERE name = 'Piles'));
+
+-- Les consignes des 2 nouvelles catégories
+INSERT INTO instruction (content, id_waste_category) VALUES
+('Ne pas mettre dans le bac de tri. Déposez les textiles propres et secs, dans un sac fermé, dans un point de collecte des textiles.', (SELECT id FROM waste_category WHERE name = 'Textile')),
+('Ne pas mettre dans le bac de tri ni avec les ordures ménagères. Rapportez-les dans un magasin qui vend des piles ou en déchèterie.', (SELECT id FROM waste_category WHERE name = 'Piles'));
+
+
+
+
+
+
+
+-- Vérification des insert into sur les 33 déchets avec les bonnes infos 
+SELECT wt.name AS dechet, wc.name AS categorie, i.content AS consigne
+FROM waste_type wt
+JOIN waste_category wc ON wc.id = wt.id_waste_category
+LEFT JOIN instruction i ON i.id_waste_category = wc.id;
 
 
 

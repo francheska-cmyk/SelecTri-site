@@ -24,7 +24,7 @@ class ViewHome extends View{
                 <div class="hero-search">
                     <input type="text" name="q" id="input-search" placeholder="Emballage, produit, objet..."
                         autocomplete="off" minlength="1">
-                    <button class="btn-clear" id="btn-clear" type="reset" aria-label="effacer la recherche">X</button>
+                    <button class="btn-clear" id="btn-clear" type="button" aria-label="effacer la recherche">X</button>
                     <button class="btn-search" type="submit" aria-label="lancer la recherche">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="#000000" viewBox="0 0 256 256">
                             <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path>
@@ -98,30 +98,6 @@ class ViewHome extends View{
                     <img src="/assets/images/UI_icone/arrow-right.svg" alt="">
                 </button>
             </article>
-        </div>
-    </section>
-
-    <section class="info-impact horizontal-scroll">
-        <div class="titre-impact">
-            <h2>Impact collectif <small>- mis à jour régulièrement</small></h2>
-        </div>
-        <div class="impact">
-            <div class="card-impact">
-                <h3>kg mensuel recyclés</h3>
-                <p>125 kg</p>
-            </div>
-            <div class="card-impact">
-                <h3>Trinautes actifs</h3>
-                <p>58</p>
-            </div>
-            <div class="card-impact">
-                <h3>Défis relevés</h3>
-                <p>167</p>
-            </div>
-            <div class="card-impact">
-                <h3>Points de dépôts</h3>
-                <p>300 points référencés</p>
-            </div>
         </div>
     </section>
 

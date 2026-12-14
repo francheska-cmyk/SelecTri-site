@@ -9,7 +9,8 @@ require_once __DIR__ . '/../vendor/autoload.php';
 //Avec le serveur intégré de PHP (php -S) : si le fichier demandé existe (CSS, JS, images...),
 //on le laisse servir directement, sans passer par le routeur
 if(PHP_SAPI == 'cli-server'){
-    $fichier = __DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    //rawurldecode : dans une URL, les accents et les espaces sont encodés (é devient %C3%A9)
+    $fichier = __DIR__ . rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
     if($fichier != __DIR__ . '/' && is_file($fichier)){
         return false;
     }

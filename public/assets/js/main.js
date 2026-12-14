@@ -16,6 +16,11 @@ const searchInput = document.getElementById('input-search');
 const btnClear = document.getElementById('btn-clear');
 
 if (searchInput && btnClear) {
+    //Après une recherche, le champ est déjà rempli : on affiche le X tout de suite
+    if (searchInput.value.trim() !== '') {
+        btnClear.style.display = 'block';
+    }
+
     searchInput.addEventListener('focus', () => searchInput.removeAttribute('placeholder'));
     searchInput.addEventListener('blur', () => searchInput.setAttribute('placeholder', 'Emballage, produit, objet...'));
 

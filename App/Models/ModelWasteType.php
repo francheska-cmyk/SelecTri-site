@@ -26,17 +26,18 @@ class ModelWasteType extends Model{
     }
 
     //METHODS
-    //Recherche des déchets dont le nom contient le mot saisi (barre de recherche)
+    //Recherche des déchets dont le nom OU la catégorie contient le mot saisi (barre de recherche)
     public function search():?array{
         try{
             //1. Préparation de la requête
-            $req = $this->getBDD()->prepare('SELECT wt.id, wt.name, wc.name AS categorie FROM waste_type wt INNER JOIN waste_category wc ON wc.id = wt.id_waste_category WHERE wt.name LIKE ?');
+            $req = $this->getBDD()->prepare('SELECT wt.id, wt.name, wc.name AS categorie FROM waste_type wt INNER JOIN waste_category wc ON wc.id = wt.id_waste_category WHERE wt.name LIKE ? OR wc.name LIKE ? ORDER BY wt.name');
 
             //2. Ajouter les % autour du mot cherché : % veut dire "n'importe quels caractères"
             $motCle = '%'.$this->name.'%';
 
             //3. Binding Param
             $req->bindParam(1,$motCle,PDO::PARAM_STR);
+            $req->bindParam(2,$motCle,PDO::PARAM_STR);
 
             //4. Exécution de la requête
             $req->execute();
